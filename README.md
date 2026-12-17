@@ -4,7 +4,7 @@ Official command-line interface for the [BrowserSolver](https://www.browsersolve
 
 Unlock, render, crawl and screenshot any website — anti-bot bypass and technology detection through one API.
 
-Every documented endpoint is a command — **9 commands** — and `request` reaches any other path. JSON responses are pretty-printed; files (images, PDFs…) are saved with `-o`.
+Every documented endpoint is a command — **10 commands** — and `request` reaches any other path. JSON responses are pretty-printed; files (images, PDFs…) are saved with `-o`.
 
 ## Requirements
 
@@ -94,7 +94,8 @@ browsersolver website-webunlocker --query https://example.com | jq .
 
 | Command               | HTTP                                 | Description                                                                                                              |
 | --------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `jobs`                | GET `/v1/jobs/{id}`                  | Poll the status, progress (0–100) and result of a job started with is_async=true. Polling is free. Poll until status is… |
+| `feedback`            | POST `/v1/feedback`                  | Tell the BrowserSolver team about a problem or a need you met with this API: an error, wrong or missing data, docs that… |
+| `jobs`                | GET `/v1/jobs/{id}`                  | Poll the status, progress (0–100) and result of a job started with is_async=true.                                        |
 | `stats`               | GET `/v1/stats`                      | Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per a… |
 | `usage`               | GET `/v1/usage`                      | Retrieve real-time usage statistics and credit balance for your BrowserSolver account.                                   |
 | `website-antibot`     | GET `/v1/website/antibot`            | Single-pass scan that names the bot-protection vendor in front of a URL so you can choose the right BrowserSolver fetch… |

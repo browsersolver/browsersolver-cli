@@ -4,13 +4,114 @@ import type { CommandDefinition } from "./types.js";
 
 export const COMMANDS: readonly CommandDefinition[] = [
   {
+    command: "feedback",
+    operation: "feedback",
+    path: "/v1/feedback",
+    methods: ["POST"],
+    summary: "Send feedback",
+    description:
+      "Tell the BrowserSolver team about a problem or a need you met with this API: an error, wrong or missing data, docs that do not match the API, friction, or a missing feature.",
+    params: [
+      {
+        name: "message",
+        type: "string",
+        required: true,
+        description:
+          "What happened, what you expected instead, and how to reproduce it. Plain text.",
+      },
+      {
+        name: "title",
+        type: "string",
+        required: false,
+        description:
+          "A one-line summary. Defaults to the message's first line.",
+      },
+      {
+        name: "category",
+        type: "string",
+        required: false,
+        description:
+          "bug: an error or a crash; wrong_data / missing_data: the answer is wrong or incomplete; docs_mismatch: the API does not do what the docs say; friction: it works but is hard to use; feature_request: s…",
+        enum: [
+          "bug",
+          "wrong_data",
+          "missing_data",
+          "docs_mismatch",
+          "friction",
+          "feature_request",
+          "other",
+        ],
+        default: "other",
+      },
+      {
+        name: "severity",
+        type: "string",
+        required: false,
+        description:
+          "How much it blocks you: critical, you cannot work at all; high, a main task fails; medium, a workaround exists; low, a detail.",
+        enum: ["low", "medium", "high", "critical"],
+        default: "medium",
+      },
+      {
+        name: "endpoint",
+        type: "string",
+        required: false,
+        description:
+          "The API path concerned, e.g. /v2/google/search. The query string is dropped.",
+      },
+      {
+        name: "request_id",
+        type: "string",
+        required: false,
+        description: "The id of a failed call or job, when you have one.",
+      },
+      {
+        name: "agent",
+        type: "object",
+        required: false,
+        description: "Who is reporting: your name, vendor, version and model.",
+      },
+      {
+        name: "evidence",
+        type: "array",
+        required: false,
+        description:
+          "What you saw: the HTTP answer, the request you sent, a log, the steps to reproduce. Secrets are removed before it is stored.",
+        items: "object",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "jobs",
     operation: "jobs",
     path: "/v1/jobs/{id}",
     methods: ["GET"],
     summary: "Jobs",
     description:
-      "Poll the status, progress (0–100) and result of a job started with is_async=true. Polling is free. Poll until status is terminal: CompletedJob, Error, NotFound or BadRequest.",
+      "Poll the status, progress (0–100) and result of a job started with is_async=true.",
     params: [
       {
         name: "id",

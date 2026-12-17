@@ -221,7 +221,7 @@ describe("browsersolver CLI", () => {
   });
 
   it("has one command per endpoint", () => {
-    assert.equal(COMMANDS.length, 9);
+    assert.equal(COMMANDS.length, 10);
     assert.equal(new Set(COMMANDS.map((c) => c.command)).size, COMMANDS.length);
   });
 });
